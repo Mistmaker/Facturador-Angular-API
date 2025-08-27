@@ -79,6 +79,7 @@ CREATE TABLE inventarios.inv_productos (
    fk_marca_id INT NOT NULL REFERENCES inventarios.inv_marcas(marca_id) ON DELETE RESTRICT ON UPDATE RESTRICT,
    fk_impuesto_id INT NOT NULL REFERENCES admin.conf_impuesto_iva(impuesto_id) ON DELETE RESTRICT ON UPDATE RESTRICT,
    fk_categoria_id INT NOT NULL REFERENCES inventarios.inv_categorias(categoria_id) ON DELETE RESTRICT ON UPDATE RESTRICT,
+   producto_codigo TEXT NOT NULL,
    producto_nombre TEXT NOT NULL,
    producto_modelo TEXT NOT NULL,
    producto_descripcion TEXT,
@@ -101,7 +102,7 @@ CREATE TABLE inventarios.inv_egreso (
    egreso_fecha DATE NOT NULL,
    egreso_numero INT NOT NULL,
    egreso_total DECIMAL(13,6) NOT NULL,
-   egreso_observacion DECIMAL(13,6),
+   egreso_observacion TEXT,
    egreso_estado text COLLATE pg_catalog."default" DEFAULT 'ACTIVO'::text
 );
 
@@ -195,3 +196,11 @@ CREATE TABLE ventas.ven_orden_entrega_detalle (
    detalle_valorice DECIMAL(13,6) DEFAULT 0
 );
 
+
+-- REGISTROS INICIALES
+INSERT INTO admin.tb_perfiles (perfil_nombre,perfil_descripcion) VALUES ('administrador','administrador');
+INSERT INTO admin.tb_usuarios (fk_persona_id,fk_perfil_id,usuario_login,usuario_pass) VALUES (1,1,'admin','abc12345');
+INSERT INTO admin.conf_impuesto_iva (impuesto_descripcion,impuesto_codigosri,impuesto_tarifa) VALUES ('IVA 15%','10',0.15);
+INSERT INTO admin.conf_impuesto_iva (impuesto_descripcion,impuesto_codigosri,impuesto_tarifa) VALUES ('IVA 0%','0',0);
+INSERT INTO inventarios.inv_categorias (categoria_nombre) VALUES ('SIN CATEGORIA');
+INSERT INTO inventarios.inv_marcas (marca_nombre) VALUES ('SIN MARCA');

@@ -50,7 +50,7 @@ $db->closeConnection();
 // if ($usuarioDb && password_verify($password, $usuarioDb['usuario_pass'])) {
 if ($usuarioDb && $usuarioDb['usuario_pass']== md5($password ) ) {
     $payload = [
-        'iss' => 'cbsd-login-api',
+        'iss' => 'erp-login-api',
         'iat' => time(),
         'exp' => time() + 3600,
         'sub' => $usuarioDb['usuario_id'],
